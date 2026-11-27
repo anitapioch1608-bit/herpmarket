@@ -66,7 +66,7 @@ const I18N = {
     clearAll: "Cancella tutto", classRecessive: "Recessivo", classDominant: "Dominante", classIncDom: "Co-dom", classLine: "Linea/Poligenico", classLocality: "Località", classHet: "Het (portatore)",
     selectCategoryFirst: "Seleziona prima una categoria per vedere i tratti disponibili",
     species: "Specie", traits: "Tratti / Morph", sex: "Sesso", age: "Età", price: "Prezzo", region: "Regione", expoOnly: "Solo ritiro in fiera",
-    male: "Maschio", female: "Femmina", unsexed: "Non sessato", pair: "Coppia",
+    male: "Maschio", female: "Femmina", unsexed: "Non sessato", pair: "Coppia", hermaphrodite: "Ermafrodita",
     months: "mesi", year: "anno", years: "anni",
     seller: "Venditore", country: "IT", verifiedBreeder: "Allevatore verificato", message: "Messaggia",
     sellerStorefront: "Negozio", sellerAnimals: "Annunci", sellerReviews: "Recensioni", sellerAbout: "Info",
@@ -347,7 +347,7 @@ const I18N = {
     clearAll: "Clear all", classRecessive: "Recessive", classDominant: "Dominant", classIncDom: "Co-dom", classLine: "Line/Polygenic", classLocality: "Locality", classHet: "Het (carrier)",
     selectCategoryFirst: "Select a category first to see available traits",
     species: "Species", traits: "Traits / Morph", sex: "Sex", age: "Age", price: "Price", region: "Region", expoOnly: "Expo pickup only",
-    male: "Male", female: "Female", unsexed: "Unsexed", pair: "Pair",
+    male: "Male", female: "Female", unsexed: "Unsexed", pair: "Pair", hermaphrodite: "Hermaphrodite",
     months: "months", year: "year", years: "years",
     seller: "Seller", country: "IT", verifiedBreeder: "Verified breeder", message: "Message",
     sellerStorefront: "Store", sellerAnimals: "Listings", sellerReviews: "Reviews", sellerAbout: "About",
@@ -624,7 +624,7 @@ const I18N = {
     clearAll: "Alles zurücksetzen", classRecessive: "Rezessiv", classDominant: "Dominant", classIncDom: "Ko-dominant", classLine: "Linie/Polygen", classLocality: "Lokalform", classHet: "Het (Träger)",
     selectCategoryFirst: "Wähle zuerst eine Kategorie, um verfügbare Merkmale zu sehen",
     species: "Art", traits: "Merkmale / Morph", sex: "Geschlecht", age: "Alter", price: "Preis", region: "Region", expoOnly: "Nur Abholung auf Börse",
-    male: "Männlich", female: "Weiblich", unsexed: "Unbestimmt", pair: "Paar",
+    male: "Männlich", female: "Weiblich", unsexed: "Unbestimmt", pair: "Paar", hermaphrodite: "Zwitter",
     months: "Monate", year: "Jahr", years: "Jahre",
     seller: "Verkäufer", country: "IT", verifiedBreeder: "Verifizierter Züchter", message: "Nachricht",
     sellerStorefront: "Shop", sellerAnimals: "Anzeigen", sellerReviews: "Bewertungen", sellerAbout: "Über",
@@ -1337,9 +1337,13 @@ const IT_MONTHS = {
   lug: { en: "Jul", de: "Jul" }, ago: { en: "Aug", de: "Aug" }, set: { en: "Sep", de: "Sep" },
   ott: { en: "Oct", de: "Okt" }, nov: { en: "Nov", de: "Nov" }, dic: { en: "Dec", de: "Dez" },
 };
+const EXPO_PHRASES = {
+  "data da confermare": { en: "date to be confirmed", de: "Datum noch offen" },
+};
 function localizeExpoText(str, lang) {
   if (!str || lang === "it") return str;
   let out = str;
+  for (const k in EXPO_PHRASES) out = out.replace(new RegExp(k, "gi"), EXPO_PHRASES[k][lang] || k);
   for (const k in EXPO_SEASONS) out = out.replace(new RegExp(`\\b${k}\\b`, "gi"), EXPO_SEASONS[k][lang] || k);
   for (const k in IT_MONTHS) out = out.replace(new RegExp(`\\b${k}\\b`, "gi"), IT_MONTHS[k][lang] || k);
   return out;
@@ -1637,6 +1641,9 @@ const EXPOS = [
   { id: 132, name: "Verona Reptiles · Autunno", location: "Cerea (VR)", date: "autunno 2027 · data da confermare", dateISO: "2027-10-01", tbd: true, color: "from-orange-700 to-amber-600", description: "Edizione autunnale di Verona Reptiles. Data esatta ancora da confermare.", website: "https://www.veronareptiles.it", venue: "Area Exp · Cerea", country: "IT" },
   { id: 133, name: "Terraristika Hamm · Primavera", location: "Hamm", date: "marzo 2027 · data da confermare", dateISO: "2027-03-15", tbd: true, color: "from-slate-700 to-zinc-600", description: "Edizione primaverile della più grande borsa mondiale di terraristica. Data esatta ancora da confermare.", website: "https://www.terraristika.de", venue: "Zentralhallen Hamm", country: "DE" },
   { id: 150, name: "Napoli Exotic", location: "Napoli", date: "14-15 nov 2026", dateISO: "2026-11-14", color: "from-orange-700 to-amber-600", description: "Fiera di rettili e animali esotici nel Sud Italia, a Napoli. Sede esatta da confermare.", website: "", venue: "", country: "IT" },
+  { id: 159, name: "Napoli Exotic", location: "Napoli", date: "18-19 apr 2027", dateISO: "2027-04-18", color: "from-orange-700 to-amber-600", description: "Fiera di rettili e animali esotici nel Sud Italia, a Napoli.", website: "", venue: "", country: "IT" },
+  { id: 160, name: "Napoli Exotic", location: "Napoli", date: "13-14 nov 2027", dateISO: "2027-11-13", color: "from-orange-700 to-amber-600", description: "Fiera di rettili e animali esotici nel Sud Italia, a Napoli.", website: "", venue: "", country: "IT" },
+  { id: 161, name: "ExpoPet · Catania", location: "Misterbianco (CT)", date: "primavera 2027 · data da confermare", dateISO: "2027-03-27", tbd: true, color: "from-lime-700 to-green-600", description: "Grande salone dedicato al mondo degli animali a SiciliaFiera, con l'area Exotic World per rettili e animali esotici. Edizione 2026: 27-29 marzo. Data 2027 ancora da confermare.", website: "", venue: "SiciliaFiera · Corso Carlo Marx 19, Misterbianco", country: "IT" },
   { id: 151, name: "TerraExpo Svizzera", location: "Spreitenbach (AG)", date: "8 nov 2026", dateISO: "2026-11-08", color: "from-fuchsia-700 to-purple-600", description: "La più grande fiera di terraristica della Svizzera, alla Umwelt Arena di Spreitenbach. Orario 10:00–15:00.", website: "", venue: "Umwelt Arena · Spreitenbach", country: "CH" },
   { id: 152, name: "Bourse Aqua-Terra · Friburgo", location: "Friburgo (Fribourg)", date: "18 ott 2026", dateISO: "2026-10-18", color: "from-rose-700 to-red-600", description: "Borsa di rettili, anfibi, aracnidi, pesci, coralli e materiale. Salle communale St-Léonard, Friburgo (Svizzera). Orario 10:00–16:00.", website: "", venue: "Salle communale St-Léonard · Chemin St-Léonard 1, 1700 Fribourg", country: "CH" },
   { id: 153, name: "Naturaria Fair · Anversa", location: "Anversa (Antwerp)", date: "18 ott 2026", dateISO: "2026-10-18", color: "from-amber-700 to-orange-600", description: "Fiera di rettili e animali da terrario ad Anversa, in Belgio. Orario 10:00–16:00.", website: "", venue: "", country: "BE" },
@@ -1656,29 +1663,20 @@ function getUpcomingExpos(allExpos = EXPOS, todayISO = new Date().toISOString().
     .sort((a, b) => a.dateISO.localeCompare(b.dateISO));
 }
 
-// Featured expos for the home page: pin the flagship shows (Verona, then the
-// next upcoming Hamm edition) at the front, then fill the rest with the next
-// soonest upcoming expos. Returns `count` expos, de-duplicated.
+// Featured expos for the home page: pin the flagship shows in a fixed order
+// (Hamm, Houten, Milano, Verona — first upcoming edition of each), then fill any
+// remaining slots with the next soonest upcoming expos. Returns `count`, de-duped.
 function getFeaturedExpos(count = 3, allExpos = EXPOS, todayISO = new Date().toISOString().slice(0, 10), listings = []) {
   const upcoming = getUpcomingExpos(allExpos, todayISO);
   const featured = [];
   const pushUnique = (expo) => {
     if (expo && !featured.some(e => e.id === expo.id)) featured.push(expo);
   };
-  // 1) Pin the flagship international shows (first upcoming edition of each).
-  for (const key of ["verona", "hamm", "houten"]) {
+  // 1) Pin the flagship shows, in this order.
+  for (const key of ["hamm", "houten", "milano", "verona"]) {
     pushUnique(upcoming.find(e => e.name && e.name.toLowerCase().includes(key)));
   }
-  // 2) Add the upcoming expo with the most listings attached — the community
-  //    hotspot (often the one people are reserving animals for next).
-  const countFor = (e) => listings.filter(l => (l.expoIds && l.expoIds.includes(e.id)) || l.expoId === e.id).length;
-  const hottest = upcoming
-    .filter(e => !featured.some(f => f.id === e.id))
-    .map(e => ({ e, n: countFor(e) }))
-    .filter(x => x.n > 0)
-    .sort((a, b) => b.n - a.n)[0];
-  if (hottest) pushUnique(hottest.e);
-  // 3) Fill any remaining slots with the next soonest upcoming expos.
+  // 2) Fill any remaining slots with the next soonest upcoming expos.
   for (const e of upcoming) {
     if (featured.length >= count) break;
     pushUnique(e);
@@ -1745,7 +1743,7 @@ const formatDate = (iso, lang) => {
   if (isNaN(d)) return null;
   return d.toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
 };
-const sexLabel = (s, t) => ({ M: t.male, F: t.female, U: t.unsexed, P: t.pair }[s] || s);
+const sexLabel = (s, t) => ({ M: t.male, F: t.female, U: t.unsexed, P: t.pair, H: t.hermaphrodite }[s] || s);
 const fallback = (label) =>
   `data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23292524'/><stop offset='1' stop-color='%231c1917'/></linearGradient></defs><rect width='400' height='400' fill='url(%23g)'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-style='italic' font-size='20' fill='%23a8a29e'>${label}</text></svg>`;
 
@@ -2477,6 +2475,7 @@ function SexIcon({ sex, t, withLabel = false, size = 12 }) {
   if (sex === "M") return <span className="inline-flex items-center gap-1 text-sky-400"><Mars size={size} />{withLabel && <span className="text-[10px] font-bold">{t.male}</span>}</span>;
   if (sex === "F") return <span className="inline-flex items-center gap-1 text-rose-400"><Venus size={size} />{withLabel && <span className="text-[10px] font-bold">{t.female}</span>}</span>;
   if (sex === "P") return <span className="inline-flex items-center gap-1 text-violet-400"><Mars size={size - 2} /><Venus size={size - 2} />{withLabel && <span className="text-[10px] font-bold">{t.pair}</span>}</span>;
+  if (sex === "H") return <span className="inline-flex items-center gap-1 text-emerald-400"><Venus size={size - 2} /><Mars size={size - 2} />{withLabel && <span className="text-[10px] font-bold">{t.hermaphrodite}</span>}</span>;
   return <span className="inline-flex items-center gap-1 text-stone-400"><HelpCircle size={size} />{withLabel && <span className="text-[10px] font-bold">{t.unsexed}</span>}</span>;
 }
 
@@ -3420,7 +3419,7 @@ function SearchScreen({ t, lang, go, favorites, toggleFav, filter, setFilter, in
             {/* Sex */}
             <FilterGroup label={t.sex}>
               <div className="flex flex-wrap gap-1.5">
-                {["M", "F", "U", "P"].map(s => (
+                {(filter.category === "gasteropodi" ? ["M", "F", "H", "U", "P"] : ["M", "F", "U", "P"]).map(s => (
                   <ToggleChip key={s} active={filter.sex === s}
                               onClick={() => setFilter({ ...filter, sex: filter.sex === s ? null : s })}>
                     {sexLabel(s, t)}
@@ -6099,11 +6098,12 @@ function SellScreen({ t, lang, go, user, editListing }) {
             </FormBlock>
           )}
 
-          {/* Sex — animals & other exotics, not goods (equipment/live food) */}
+          {/* Sex — animals & other exotics, not goods (equipment/live food).
+              Hermaphrodite only surfaces for gastropods (snails/slugs). */}
           {!isGoods && (
             <FormBlock label={t.sex}>
               <select className="form-input" value={sex} onChange={e => setSex(e.target.value)}>
-                <option value="M">{t.male}</option><option value="F">{t.female}</option><option value="P">{t.pair}</option><option value="U">{t.unsexed}</option>
+                <option value="M">{t.male}</option><option value="F">{t.female}</option>{catId === "gasteropodi" && <option value="H">{t.hermaphrodite}</option>}<option value="P">{t.pair}</option><option value="U">{t.unsexed}</option>
               </select>
             </FormBlock>
           )}
@@ -9641,7 +9641,24 @@ function BreedingProjectsScreen({ t, go, lang }) {
              className="mt-3 inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold text-sm px-4 py-2.5 rounded-xl transition-colors">
             {lang === "it" ? "Scopri ReptilEat" : "Get ReptilEat"} <ChevronRight size={16} />
           </a>
-          <p className="text-[10px] text-stone-500 mt-2">{lang === "it" ? "App partner indipendente, disponibile sull'App Store." : "Independent partner app, available on the App Store."}</p>
+          <p className="text-[10px] text-stone-500 mt-2">{lang === "it" ? "App partner indipendente, disponibile sull'App Store e online." : "Independent partner app, available on the App Store and online."}</p>
+        </div>
+
+        {/* Crested gecko genetics & breeding — partner (INGECKTION) */}
+        <div className="mt-5 bg-gradient-to-br from-sky-500/10 to-stone-900/40 ring-1 ring-sky-500/20 rounded-2xl p-5">
+          <div className="text-[10px] font-bold text-sky-300/80 uppercase tracking-widest mb-2">{lang === "it" ? "Genetica e allevamento · Gechi crestati" : lang === "de" ? "Genetik & Zucht · Kronengeckos" : "Crested gecko genetics & breeding"}</div>
+          <p className="text-sm text-stone-300 leading-relaxed">
+            {lang === "it"
+              ? "Allevi gechi crestati? INGECKTION è una piattaforma web fatta apposta per loro — un calcolatore genetico gratuito per prevedere i nascituri delle tue coppie, più un planner e gestionale d'allevamento. Dai un'occhiata!"
+              : lang === "de"
+              ? "Du züchtest Kronengeckos? INGECKTION ist eine Web-Plattform, genau für sie gemacht — ein kostenloser Genetik-Rechner für die Nachkommen deiner Verpaarungen, plus ein Zucht-Planer und -Manager. Schau vorbei!"
+              : "Breeding crested geckos? INGECKTION is a web platform made just for them — a free genetics calculator to predict your pairings' offspring, plus a breeding planner and manager. Go check it out!"}
+          </p>
+          <a href="https://ingecktion.com/" target="_blank" rel="noopener noreferrer"
+             className="mt-3 inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-stone-950 font-bold text-sm px-4 py-2.5 rounded-xl transition-colors">
+            {lang === "it" ? "Scopri INGECKTION" : lang === "de" ? "INGECKTION entdecken" : "Visit INGECKTION"} <ChevronRight size={16} />
+          </a>
+          <p className="text-[10px] text-stone-500 mt-2">{lang === "it" ? "Partner indipendente — piattaforma web (calcolatore genetico gratuito)." : lang === "de" ? "Unabhängiger Partner — Web-Plattform (Genetik-Rechner kostenlos)." : "Independent partner — web platform (genetic calculator free)."}</p>
         </div>
 
         {/* Hero coming-soon card */}
