@@ -1265,6 +1265,101 @@ const SPECIES_LABELS = {
   "Hadrurus arizonensis":      { it: "Scorpione gigante del deserto", en: "Desert hairy scorpion" },
 };
 
+// German common names — overlaid onto SPECIES_LABELS (which holds IT + EN) so
+// the German launch is searchable. Covers the most-searched species; anything
+// not listed still matches via the scientific name + Italian/English labels.
+const SPECIES_DE = {
+  "Correlophus ciliatus": "Kronengecko",
+  "Rhacodactylus auriculatus": "Gargoyle-Gecko / Höckerkopfgecko",
+  "Rhacodactylus leachianus": "Leachianus / Neukaledonischer Riesengecko",
+  "Mniarogekko chahoua": "Chahoua-Gecko",
+  "Correlophus sarasinorum": "Sarasins Gecko",
+  "Eublepharis macularius": "Leopardgecko",
+  "Hemitheconyx caudicinctus": "Dickschwanzgecko",
+  "Paroedura picta": "Madagaskar-Großkopfgecko",
+  "Phelsuma grandis": "Großer Madagaskar-Taggecko",
+  "Phelsuma laticauda": "Goldstaub-Taggecko",
+  "Phelsuma klemmeri": "Klemmers Taggecko",
+  "Phelsuma standingi": "Standings Taggecko",
+  "Lygodactylus williamsi": "Himmelblauer Zwergtaggecko",
+  "Gekko gecko": "Tokeh",
+  "Uroplatus sikorae": "Moos-Plattschwanzgecko",
+  "Python regius": "Königspython",
+  "Python bivittatus": "Dunkler Tigerpython",
+  "Python brongersmai": "Blutpython",
+  "Morelia viridis": "Grüner Baumpython",
+  "Morelia spilota": "Teppichpython",
+  "Pantherophis guttatus": "Kornnatter",
+  "Heterodon nasicus": "Westliche Hakennasennatter",
+  "Lampropeltis triangulum": "Milchschlange",
+  "Lampropeltis getula": "Königsnatter",
+  "Lampropeltis californiae": "Kalifornische Kettennatter",
+  "Boa constrictor": "Abgottschlange (Boa)",
+  "Boa imperator": "Abgottschlange (Boa imperator)",
+  "Eryx colubrinus": "Kenia-Sandboa",
+  "Epicrates cenchria": "Brasilianische Regenbogenboa",
+  "Zamenis longissimus": "Äskulapnatter",
+  "Thamnophis sirtalis": "Strumpfbandnatter",
+  "Pogona vitticeps": "Bartagame",
+  "Pogona henrylawsoni": "Zwergbartagame",
+  "Uromastyx": "Dornschwanzagame",
+  "Tiliqua scincoides": "Blauzungenskink",
+  "Tiliqua gigas": "Indonesischer Blauzungenskink",
+  "Corucia zebrata": "Wickelschwanzskink",
+  "Tribolonotus gracilis": "Rotaugen-Krokodilskink",
+  "Varanus acanthurus": "Stachelschwanzwaran (Ackie)",
+  "Varanus exanthematicus": "Steppenwaran",
+  "Salvator merianae": "Argentinischer Teju",
+  "Chlamydosaurus kingii": "Kragenechse",
+  "Furcifer pardalis": "Pantherchamäleon",
+  "Chamaeleo calyptratus": "Jemenchamäleon",
+  "Trioceros jacksonii": "Jackson-Chamäleon",
+  "Brookesia": "Erd-/Zwergchamäleon",
+  "Testudo hermanni": "Griechische Landschildkröte",
+  "Testudo graeca": "Maurische Landschildkröte",
+  "Testudo marginata": "Breitrandschildkröte",
+  "Testudo horsfieldii": "Steppenschildkröte",
+  "Centrochelys sulcata": "Spornschildkröte",
+  "Stigmochelys pardalis": "Pantherschildkröte",
+  "Trachemys scripta": "Schmuckschildkröte",
+  "Ambystoma mexicanum": "Axolotl",
+  "Ceratophrys ornata": "Schmuckhornfrosch (Pacman)",
+  "Agalychnis callidryas": "Rotaugenlaubfrosch",
+  "Ranoidea caerulea": "Korallenfinger-Laubfrosch",
+  "Dendrobates tinctorius": "Färberfrosch",
+  "Dendrobates auratus": "Goldbaumsteiger",
+  "Phyllobates terribilis": "Schrecklicher Pfeilgiftfrosch",
+  "Bombina orientalis": "Chinesische Rotbauchunke",
+  "Grammostola pulchra": "Brasilianische Schwarze Vogelspinne",
+  "Grammostola rosea": "Chilenische Rosenhaarvogelspinne",
+  "Brachypelma hamorii": "Rotknievogelspinne",
+  "Tliltocatl albopilosus": "Kraushaarvogelspinne",
+  "Caribena versicolor": "Martinique-Baumvogelspinne",
+  "Pandinus imperator": "Kaiserskorpion",
+  "Hierodula": "Riesen-Gottesanbeterin",
+  "Sphodromantis": "Afrikanische Gottesanbeterin",
+  "Idolomantis diabolica": "Teufelsblume (Gottesanbeterin)",
+  "Archispirostreptus gigas": "Afrikanischer Riesentausendfüßer",
+  "Porcellio scaber": "Kellerassel (Isopode)",
+  "Armadillidium": "Rollassel (Isopode)",
+};
+
+// Cross-language search: fold German umlauts so "Königspython",
+// "koenigspython" and "Koenigspython" all match the same listing.
+const searchNorm = (s) => (s || "").toLowerCase()
+  .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+// All the text a listing can be found by: title, Italian common name, scientific
+// name, and the IT / EN / DE species labels, plus traits and seller.
+function listingSearchText(l) {
+  const sp = l.species || "";
+  const lab = SPECIES_LABELS[sp] || {};
+  return searchNorm([
+    l.title, l.common, sp, lab.it, lab.en, SPECIES_DE[sp],
+    (l.traits || []).map(tr => tr && tr.name).filter(Boolean).join(" "),
+    l.seller,
+  ].filter(Boolean).join("  "));
+}
+
 /* Generic, safe trait sets per category — used when a specific species has no
    curated morph list. Avoids showing (e.g.) Hermann's morphs under a Russian
    tortoise. Sellers can always free-type anything not listed. */
@@ -1506,6 +1601,30 @@ const EXPOS = [
     date: "21-22 nov 2026", dateISO: "2026-11-21", color: "from-emerald-700 to-lime-600",
     description: "La fiera dei rettili e degli animali esotici: rettili, pappagalli, anfibi, piccoli animali e piante particolari. Un'esperienza per tutta la famiglia. Sabato 14:30–19:30, domenica 10:00–19:00.",
     venue: "Palazzetto dello Sport Sandro Pertini", country: "IT",
+  },
+  {
+    id: 162, name: "I Love Reptiles", location: "Anagni (FR)",
+    date: "19-20 dic 2026", dateISO: "2026-12-19", color: "from-emerald-700 to-lime-600",
+    description: "Tappa del circuito I Love Reptiles ad Anagni: rettili, pappagalli, anfibi, piccoli animali e piante particolari. Un'esperienza per tutta la famiglia.",
+    venue: "", country: "IT",
+  },
+  {
+    id: 163, name: "I Love Reptiles", location: "Fiano Romano (RM)",
+    date: "20-21 mar 2027", dateISO: "2027-03-20", color: "from-emerald-700 to-lime-600",
+    description: "Tappa del circuito I Love Reptiles a Fiano Romano: rettili, pappagalli, anfibi, piccoli animali e piante particolari. Un'esperienza per tutta la famiglia.",
+    venue: "", country: "IT",
+  },
+  {
+    id: 164, name: "I Love Reptiles", location: "Pescara",
+    date: "17-18 apr 2027", dateISO: "2027-04-17", color: "from-emerald-700 to-lime-600",
+    description: "Tappa del circuito I Love Reptiles a Pescara (con Zen & Wild): rettili, pappagalli, anfibi, piccoli animali e piante particolari. Un'esperienza per tutta la famiglia.",
+    venue: "", country: "IT",
+  },
+  {
+    id: 165, name: "I Love Reptiles", location: "Sora (FR)",
+    date: "14-15 mag 2027", dateISO: "2027-05-14", color: "from-emerald-700 to-lime-600",
+    description: "Tappa del circuito I Love Reptiles alla Fiera di Sora: rettili, pappagalli, anfibi, piccoli animali e piante particolari. Un'esperienza per tutta la famiglia.",
+    venue: "Fiera di Sora", country: "IT",
   },
   {
     id: 2, name: "Squamata", location: "Ozzano dell'Emilia (BO)",
@@ -3178,12 +3297,8 @@ function SearchScreen({ t, lang, go, favorites, toggleFav, filter, setFilter, in
         l.traits.some(tr => tr.name.toLowerCase() === want.toLowerCase())));
     }
     if (filter.search) {
-      const q = filter.search.toLowerCase();
-      r = r.filter(l =>
-        (l.species || "").toLowerCase().includes(q) ||
-        (l.common || "").toLowerCase().includes(q) ||
-        (l.seller || "").toLowerCase().includes(q) ||
-        (l.traits || []).some(tr => tr.name.toLowerCase().includes(q)));
+      const q = searchNorm(filter.search);
+      r = r.filter(l => listingSearchText(l).includes(q));
     }
     if (filter.sort === "priceAsc")  r = [...r].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
     if (filter.sort === "priceDesc") r = [...r].sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
@@ -8906,11 +9021,7 @@ function ExpoDetail({ expo, t, lang, go, favorites, toggleFav, listingsData }) {
   const expoAnimals = (listingsData || LISTINGS).filter(l => (l.expoIds && l.expoIds.includes(expo.id)) || l.expoId === expo.id);
   const filteredAnimals = expoAnimals.filter(l => {
     if (!expoSearch.trim()) return true;
-    const q = expoSearch.toLowerCase();
-    return (l.species || "").toLowerCase().includes(q)
-        || (l.common || "").toLowerCase().includes(q)
-        || (l.traits || []).some(tr => tr.name.toLowerCase().includes(q))
-        || (l.seller || "").toLowerCase().includes(q);
+    return listingSearchText(l).includes(searchNorm(expoSearch));
   });
 
   return (
