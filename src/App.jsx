@@ -4621,8 +4621,10 @@ function Detail({ listing, go, goBack, t, favorites, toggleFav, user, requireAut
         <button
           onClick={() => go("seller", a.seller)}
           className="w-full bg-stone-900/60 border border-stone-800 rounded-xl p-4 flex items-center gap-3 hover:border-amber-500/40 hover:bg-stone-900 transition-all text-left group">
-          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center font-display text-lg text-stone-50 font-bold">
-            {(a.seller || "?")[0]}
+          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center font-display text-lg text-stone-50 font-bold overflow-hidden">
+            {a.sellerAvatar
+              ? <img src={a.sellerAvatar} alt={a.seller || ""} className="w-full h-full object-cover" />
+              : (a.seller || "?")[0]}
           </div>
           <div className="flex-1">
             <div className="flex items-center gap-1.5 flex-wrap">
